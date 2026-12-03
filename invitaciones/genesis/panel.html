@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de invitados | Génesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta tranquila para la familia anfitriona; nada técnico.
+   IDEA: la libreta de invitados del evento, con un botón de WhatsApp en cada fila.
+   PICTURE: el resumen de confirmados y la lista misma; trabajar es la imagen.
+   COLOUR and TYPE: papel rubor, malva para acciones, verde salvia para confirmados; Allura solo en el nombre del evento, Hanken Grotesk para todo.
+   LAYOUT: columna de 1000px; resumen arriba, agregar y recordar debajo, lista al final; en el teléfono cada invitado es un bloque. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5EE,#0F1E18);--card:light-dark(#fff,#16291F);--ink:light-dark(#173A2D,#ECF1EA);--soft:light-dark(#5F786A,#A9BDAF);--mauve:light-dark(#1B5640,#C9A45A);--on:light-dark(#fff,#0F1E18);--line:light-dark(#DDE5DA,#2B4236);--ok:light-dark(#4F7A45,#A6CC97);--okbg:light-dark(#E6F0E1,#2C3A29);--no:light-dark(#A2475E,#E49AAD);--nobg:light-dark(#F7E1E6,#43252E);--wait:light-dark(#8A6A2E,#DDC08A);--waitbg:light-dark(#F6EDD9,#3C3222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+h1{font:400 44px/1 "Allura",cursive;color:var(--mauve);margin:0}
+h2{font-size:19px;font-weight:600;margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--mauve);background:var(--mauve);color:var(--on);font:600 15px/1 "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.o{background:transparent;color:var(--mauve)}
+.btn.s{min-height:40px;padding:0 14px;font-size:14px}
+.btn.q{border-color:transparent;background:transparent;color:var(--soft)}
+input,select,textarea{font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.top p{color:var(--soft)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sum b{display:block;font-size:34px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.sum span{font-size:14px;color:var(--soft)}
+.sum .c b{color:var(--ok)}
+.sum .bar{grid-column:1/-1;height:10px;padding:0;border:0;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+@media(max-width:640px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top">
+  <div><h1>Génesis</h1><p>Panel de invitados</p></div>
+  <a class="btn o" id="verInv" target="_blank" rel="noopener">Ver invitación</a>
+</header>
+<div class="sum" id="sum" aria-live="polite"></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.add{display:grid;grid-template-columns:minmax(0,2fr) 90px minmax(0,1.4fr);gap:10px;align-items:end}
+.add .btn{grid-column:1/-1}
+.rec p{margin:0 0 12px}
+.nx{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border-radius:12px;background:var(--waitbg);margin-bottom:10px}
+details.box{margin-bottom:16px}
+details.box summary{cursor:pointer;font-weight:600;min-height:28px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.grid2 .f{grid-column:1/-1}
+textarea{min-height:96px;resize:vertical}
+@media(max-width:760px){.two,.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.add{grid-template-columns:1fr 80px}.add .ph{grid-column:1/-1}}
+</style>
+<div class="two">
+  <form class="box" id="fAdd">
+    <h2>Agregar invitado</h2>
+    <div class="add">
+      <div><label for="aN">Nombre como aparece en la invitación</label><input id="aN" placeholder="Familia Pérez Ortiz" required></div>
+      <div><label for="aP">Pases</label><input id="aP" type="number" min="1" max="20" value="2" inputmode="numeric"></div>
+      <div class="ph"><label for="aT">WhatsApp</label><input id="aT" type="tel" placeholder="099 123 4567" inputmode="tel"></div>
+      <button class="btn" type="submit">Agregar a la lista</button>
+    </div>
+  </form>
+  <div class="box rec">
+    <h2>Recordatorios</h2>
+    <p class="note" id="recTxt"></p>
+    <div id="recQ"></div>
+  </div>
+</div>
+
+<details class="box" id="imp">
+  <summary>Subir lista de invitados</summary>
+  <p class="note" style="margin-top:10px">Pega una línea por invitado: nombre, pases y teléfono separados por comas. También puedes subir un archivo .csv con esas columnas.</p>
+  <textarea id="iT" placeholder="Familia Pérez Ortiz, 4, 0991234567&#10;Tía Rosa, 2, 0987654321&#10;Andrea Vázquez, 1"></textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
+    <button class="btn" id="iGo" type="button">Agregar estos invitados</button>
+    <label class="btn o" style="margin:0;color:var(--mauve)">Subir archivo .csv<input id="iF" type="file" accept=".csv,.txt" hidden></label>
+    <span class="note" id="iMsg" aria-live="polite"></span>
+  </div>
+</details>
+
+<details class="box" id="cfg">
+  <summary>Mensajes y enlace de la invitación</summary>
+  <div class="grid2">
+    <div class="f"><label for="cL">Enlace de la invitación</label><input id="cL" type="url"></div>
+    <div><label for="cF">Fecha para los mensajes</label><input id="cF"></div>
+    <div><label for="cH">Confirmar hasta</label><input id="cH"></div>
+    <div class="f"><label for="cI">Mensaje de invitación</label><textarea id="cI"></textarea></div>
+    <div class="f"><label for="cR">Mensaje de recordatorio</label><textarea id="cR"></textarea></div>
+    <p class="note f">Puedes usar {nombre}, {pases}, {enlace}, {fecha} y {limite}; se reemplazan con los datos de cada invitado.</p>
+  </div>
+</details>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:28px 0 12px}
+.tools input{max-width:260px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;min-height:20px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) 70px minmax(0,1.3fr) 150px minmax(0,auto);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row .n{font-weight:600}
+.row .n small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.row .p{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .t{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row select{padding:8px 10px;font-size:14px;border-radius:99px;font-weight:600}
+.row select.st-pend{background:var(--bg)}
+.row select.st-env{background:var(--waitbg);color:var(--wait);border-color:transparent}
+.row select.st-si{background:var(--okbg);color:var(--ok);border-color:transparent}
+.row select.st-no{background:var(--nobg);color:var(--no);border-color:transparent}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.cnf{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.cnf input{width:80px;padding:6px 10px}
+.empty{text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;display:flex;gap:14px;align-items:center;z-index:30;font-size:15px}
+.toast button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.row .t{grid-column:1/-1}.row select{grid-column:1/-1}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<div class="tools">
+  <input id="buscar" type="search" placeholder="Buscar invitado" aria-label="Buscar invitado">
+  <div class="chips" id="chips"></div>
+  <span style="flex:1"></span>
+  <button class="btn o s" id="copiarCsv" type="button">Copiar lista</button>
+  <a class="btn o s" id="bajarCsv" download="invitados-genesis.csv">Descargar .csv</a>
+</div>
+<div class="list" id="list"></div>
+<p class="note" style="margin-top:18px">La lista se guarda en este navegador. Descarga o copia la lista de vez en cuando como respaldo; para abrirla en otro teléfono, súbela allí con "Subir lista de invitados".</p>
+<div id="toast" hidden></div>
+</div>
+
+<script>
+{
+const KEY='aurea-panel-genesis';
+const ST={pend:'Sin enviar',env:'Invitación enviada',si:'Confirmó',no:'No asistirá'};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const defLink=new URL('index.html',location.href).href;
+const DEF={link:defLink,fecha:'sábado 14 de agosto de 2027 a las 19:00 en Quinta Peláez, Gualaceo',limite:'10 de agosto',
+  inv:'Hola {nombre}. Con mucha alegría te invito a celebrar conmigo el {fecha}. Hemos reservado {pases} para ti. Abre tu invitación aquí: {enlace}',
+  rec:'Hola {nombre}, te recuerdo con cariño confirmar tu asistencia a mi celebración antes del {limite}. Tu invitación está aquí: {enlace}. ¡Gracias!'};
+let S={cfg:{...DEF},g:[],f:'todos',q:''};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.g))S={...S,cfg:{...DEF,...o.cfg},g:o.g}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cfg:S.cfg,g:S.g}))}catch(e){}};
+
+const tel=t=>{let d=String(t||'').replace(/\D/g,'');if(d.length===10&&d[0]==='0')d='593'+d.slice(1);else if(d.length===9&&d[0]==='9')d='593'+d;return d};
+const showTel=d=>d?(d.startsWith('593')?'0'+d.slice(3).replace(/(\d{2})(\d{3})(\d{4})/,'$1 $2 $3'):'+'+d):'';
+const link=g=>{try{const u=new URL(S.cfg.link);u.searchParams.set('para',g.n);u.searchParams.set('pases',g.p);return u.href}catch(e){return S.cfg.link}};
+const fill=(tpl,g)=>tpl.replace(/\{nombre\}/g,g.n).replace(/\{pases\}/g,g.p==1?'1 pase':g.p+' pases').replace(/\{enlace\}/g,link(g)).replace(/\{fecha\}/g,S.cfg.fecha).replace(/\{limite\}/g,S.cfg.limite);
+const wa=(g,tpl)=>'https://wa.me/'+(g.t||'')+'?text='+encodeURIComponent(fill(tpl,g));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function add(n,p,t){n=String(n||'').trim().slice(0,80);if(!n)return false;p=Math.min(20,Math.max(1,parseInt(p,10)||1));
+  S.g.push({id:uid(),n,p,t:tel(t),s:'pend',c:0,at:null});return true}
+
+/* Resumen */
+function sum(){
+  const G=S.g,pt=G.reduce((a,g)=>a+g.p,0),si=G.filter(g=>g.s==='si'),cp=si.reduce((a,g)=>a+(g.c||g.p),0),no=G.filter(g=>g.s==='no'),pe=G.filter(g=>g.s==='pend'||g.s==='env');
+  const pct=v=>pt?(v/pt*100).toFixed(1):0,np=no.reduce((a,g)=>a+g.p,0);
+  $('sum').innerHTML=`<div><b>${G.length}</b><span>invitaciones</span></div><div><b>${pt}</b><span>pases reservados</span></div>
+   <div class="c"><b>${cp}</b><span>personas confirmadas</span></div><div><b>${pe.length}</b><span>sin respuesta</span></div>
+   <div class="bar" title="Confirmados, no asistirán y sin respuesta"><i style="width:${pct(cp)}%;background:var(--ok)"></i><i style="width:${pct(np)}%;background:var(--no)"></i></div>`;
+}
+
+/* Recordatorios: uno por uno, porque WhatsApp no permite envíos masivos */
+let rq=0;
+function rec(){
+  const P=S.g.filter(g=>g.s==='env');
+  $('recTxt').textContent=P.length?`${P.length} ${P.length===1?'invitado recibió':'invitados recibieron'} la invitación y aún no responde. Envíales un recordatorio uno por uno; al tocar Enviar se abre WhatsApp con el mensaje listo.`:'Cuando envíes invitaciones, aquí aparecerán quienes aún no confirman para recordarles.';
+  if(!P.length){$('recQ').innerHTML='';return}
+  if(rq>=P.length)rq=0;const g=P[rq];
+  $('recQ').innerHTML=`<div class="nx"><div><b>${esc(g.n)}</b><br><span class="note">${g.r?`Último recordatorio: ${esc(g.r)}`:'Sin recordatorios aún'}</span></div>
+    <a class="btn s" id="recGo" target="_blank" rel="noopener" href="${esc(wa(g,S.cfg.rec))}">Enviar recordatorio</a></div>
+    <span class="note">${rq+1} de ${P.length}</span> <button class="btn q s" id="recSk" type="button">Saltar</button>`;
+  $('recGo').onclick=()=>{g.r=new Date().toLocaleDateString('es-EC',{day:'numeric',month:'short'});save();setTimeout(()=>{rq++;render()},300)};
+  $('recSk').onclick=()=>{rq++;rec()};
+}
+
+/* Lista */
+function chips(){const c={todos:S.g.length};for(const k in ST)c[k]=S.g.filter(g=>g.s===k).length;
+  $('chips').innerHTML=[['todos','Todos'],...Object.entries(ST)].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${S.f===k}">${l} (${c[k]})</button>`).join('')}
+function list(){
+  const q=S.q.toLowerCase(),G=S.g.filter(g=>(S.f==='todos'||g.s===S.f)&&(!q||g.n.toLowerCase().includes(q)));
+  if(!S.g.length){$('list').innerHTML='<div class="empty">Tu lista está vacía. Agrega a tu primer invitado arriba o sube la lista completa.</div>';return}
+  if(!G.length){$('list').innerHTML='<div class="empty">Ningún invitado coincide con esta búsqueda.</div>';return}
+  $('list').innerHTML=G.map(g=>`<div class="row" data-id="${g.id}">
+    <div class="n">${esc(g.n)}${g.at?`<small>Enviada el ${esc(g.at)}</small>`:''}</div>
+    <div class="p">${g.p} ${g.p==1?'pase':'pases'}</div>
+    <div class="t">${g.t?esc(showTel(g.t)):'Sin teléfono'}</div>
+    <select class="st-${g.s}" data-a="st" aria-label="Estado de ${esc(g.n)}">${Object.entries(ST).map(([k,l])=>`<option value="${k}"${k===g.s?' selected':''}>${l}</option>`).join('')}</select>
+    <div class="acts">
+      ${g.s==='pend'?`<a class="btn s" data-a="send" target="_blank" rel="noopener" href="${esc(wa(g,S.cfg.inv))}">Enviar invitación</a>`:`<a class="btn o s" data-a="resend" target="_blank" rel="noopener" href="${esc(wa(g,g.s==='env'?S.cfg.rec:S.cfg.inv))}">${g.s==='env'?'Recordar':'Reenviar'}</a>`}
+      <button class="btn q s" data-a="copy" type="button">Copiar enlace</button>
+      <button class="btn q s" data-a="del" type="button" aria-label="Quitar a ${esc(g.n)}">Quitar</button>
+    </div>
+    ${g.s==='si'?`<div class="cnf"><label for="c${g.id}" style="margin:0">Personas que asistirán</label><input id="c${g.id}" data-a="cnt" type="number" min="1" max="${g.p}" value="${g.c||g.p}"> <span>de ${g.p}</span></div>`:''}
+  </div>`).join('');
+}
+function csv(){return 'nombre,pases,telefono,estado,confirmados,enlace\n'+S.g.map(g=>[g.n,g.p,g.t,ST[g.s],g.s==='si'?(g.c||g.p):'',link(g)].map(v=>/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v).join(',')).join('\n')}
+function render(){sum();rec();chips();list();$('verInv').href=S.cfg.link;
+  try{$('bajarCsv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('﻿'+csv())}catch(e){}}
+
+let undo=null,tt=null;
+function toast(msg,fn){const t=$('toast');t.className='toast';t.hidden=false;t.innerHTML=`<span>${esc(msg)}</span>${fn?'<button type="button">Deshacer</button>':''}`;
+  undo=fn;if(fn)t.querySelector('button').onclick=()=>{undo();t.hidden=true};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)}
+
+/* Eventos */
+$('fAdd').addEventListener('submit',e=>{e.preventDefault();if(add($('aN').value,$('aP').value,$('aT').value)){save();$('aN').value='';$('aT').value='';$('aN').focus();render();toast('Invitado agregado')}});
+function parse(txt){let k=0;for(const line of txt.split(/\r?\n/)){const c=line.split(/[,;\t]/).map(s=>s.trim().replace(/^"|"$/g,''));
+  if(!c[0]||/^nombre$/i.test(c[0]))continue;if(add(c[0],c[1],c[2]))k++}return k}
+$('iGo').onclick=()=>{const k=parse($('iT').value);save();render();$('iMsg').textContent=k?`Se agregaron ${k} invitados.`:'No encontré invitados. Escribe uno por línea.';if(k)$('iT').value=''};
+$('iF').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const k=parse(t);save();render();$('iMsg').textContent=`Se agregaron ${k} invitados desde ${f.name}.`;e.target.value=''})};
+for(const [id,k] of [['cL','link'],['cF','fecha'],['cH','limite'],['cI','inv'],['cR','rec']]){const el=$(id);el.value=S.cfg[k];el.addEventListener('change',()=>{S.cfg[k]=el.value.trim()||DEF[k];el.value=S.cfg[k];save();render()})}
+$('buscar').addEventListener('input',e=>{S.q=e.target.value;list()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.f=b.dataset.f;chips();list()}});
+$('list').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const id=el.closest('.row').dataset.id,i=S.g.findIndex(g=>g.id===id),g=S.g[i];
+  const a=el.dataset.a;
+  if(a==='send'){g.s='env';g.at=new Date().toLocaleDateString('es-EC',{day:'numeric',month:'short'});save();setTimeout(render,300)}
+  if(a==='resend'&&g.s==='env'){g.r=new Date().toLocaleDateString('es-EC',{day:'numeric',month:'short'});save()}
+  if(a==='copy'){const l=link(g);try{navigator.clipboard.writeText(l).then(()=>toast('Enlace copiado'),()=>toast(l))}catch(_){toast(l)}}
+  if(a==='del'){S.g.splice(i,1);save();render();toast(`Quitaste a ${g.n}`,()=>{S.g.splice(i,0,g);save();render()})}
+});
+$('list').addEventListener('change',e=>{const el=e.target;if(!el.dataset.a)return;const g=S.g.find(x=>x.id===el.closest('.row').dataset.id);
+  if(el.dataset.a==='st'){g.s=el.value;if(g.s==='si'&&!g.c)g.c=g.p;if(g.s!=='pend'&&!g.at)g.at=new Date().toLocaleDateString('es-EC',{day:'numeric',month:'short'})}
+  if(el.dataset.a==='cnt')g.c=Math.min(g.p,Math.max(1,parseInt(el.value,10)||g.p));
+  save();render()});
+$('copiarCsv').onclick=()=>{try{navigator.clipboard.writeText(csv()).then(()=>toast('Lista copiada. Pégala en Excel o Google Sheets.'),()=>toast('No se pudo copiar'))}catch(_){toast('No se pudo copiar')}};
+
+render();
+}
+</script>
+</body>
+</html>
