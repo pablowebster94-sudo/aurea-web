@@ -179,7 +179,11 @@ a{color:inherit}
 
 <style>
 .real .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.ej .inv-card:nth-child(2){margin-top:48px}
 .inv-card{position:relative;display:block;max-width:380px;margin:0 auto;text-decoration:none;color:inherit}
+.inv-card.g .frm{background:#4A1020;border-color:#C9A45A}
+.inv-card.g p{color:#7A1C2E;font-family:"Pinyon Script",cursive}
 .inv-card .frm{border-radius:200px 200px 18px 18px;overflow:hidden;border:1px solid var(--line);padding:10px;background:#FCF4F2}
 .inv-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:190px 190px 12px 12px}
 .inv-card p{text-align:center;margin-top:14px;font:400 46px/1 "Pinyon Script",cursive;color:#8E5B8A}
@@ -194,13 +198,19 @@ a{color:inherit}
 @media(max-width:860px){.real .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band real" id="ejemplo"><div class="wrap">
+  <div class="ej">
   <a class="inv-card" href="invitaciones/paola-xv/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener">
     <div class="frm"><img src="invitaciones/paola-xv/foto.jpg" alt="Paola con su vestido de quince años" loading="lazy"></div>
     <p>Paola</p><small>Mis 15 años, colección Acuarela</small>
   </a>
+  <a class="inv-card g" href="invitaciones/genesis/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener">
+    <div class="frm"><img src="invitaciones/genesis/foto.jpg" alt="Génesis" loading="lazy"></div>
+    <p>Génesis</p><small>Colección Velas y vino, con save the date</small>
+  </a>
+  </div>
   <div>
-    <h2>Una invitación real, con su panel de invitados</h2>
-    <p class="sub">Así se ve la invitación de Paola. Cada invitado recibe un enlace con su nombre y sus pases, y la familia lleva el control desde un panel en el teléfono.</p>
+    <h2>Invitaciones reales, con su panel de invitados</h2>
+    <p class="sub">Así se ven las invitaciones de Paola y de Génesis, cada una con los colores de su fiesta. Cada invitado recibe un enlace con su nombre y sus pases, y la familia lleva el control desde un panel en el teléfono.</p>
     <ol class="pan">
       <li><div><b>Subes tu lista</b><span>Nombre, pases y WhatsApp de cada invitado, todos en un solo lugar.</span></div></li>
       <li><div><b>Envías con un toque</b><span>WhatsApp se abre con el mensaje listo: el nombre del invitado, sus pases y su enlace personal.</span></div></li>
@@ -208,6 +218,7 @@ a{color:inherit}
     </ol>
     <div class="cta">
       <a class="btn solid" href="invitaciones/paola-xv/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener">Abrir la invitación de Paola</a>
+      <a class="btn solid" href="invitaciones/genesis/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener">Abrir la invitación de Génesis</a>
       <a class="btn ghost" href="invitaciones/paola-xv/panel.html" target="_blank" rel="noopener">Probar el panel</a>
     </div>
   </div>
