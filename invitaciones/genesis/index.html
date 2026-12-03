@@ -3,132 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Génesis | Guarda la fecha</title>
-<meta name="theme-color" content="#0B2B21">
-<meta property="og:title" content="Génesis | Guarda la fecha: 14 de agosto de 2027">
-<meta property="og:description" content="Reserva este día para celebrar conmigo. La invitación llegará muy pronto.">
+<title>Génesis | Te invito a celebrar</title>
+<meta property="og:title" content="Génesis Miguitama | 14 de agosto de 2027">
+<meta property="og:description" content="Tienes una invitación. Ábrela para ver los detalles y confirmar tu asistencia.">
 <meta property="og:image" content="foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: elegante, nocturna, con brillo de satén; una sola pieza.
-   IDEA: una tarjeta de satén esmeralda con letras doradas, como su vestido y su collar con nombre.
-   PICTURE: la foto de Génesis en un arco con filete dorado; la fecha grande como joya.
-   COLOUR and TYPE: esmeralda profundo, satén más claro, dorado en degradado, marfil; Pinyon Script para el nombre, Cormorant para todo lo demás.
-   LAYOUT: una columna de 460px; en computadora la tarjeta flota sobre el satén. */
-:root{color-scheme:dark;--em:#0B2B21;--em2:#13402F;--sat:#1E5A43;--gold:#D9B66F;--gl:#F3DFA8;--gd:#9C7834;--iv:#F5EEDF;--soft:#B9CBBF}
+/* VOICE: tierna, delicada, de papel de algodón.
+   IDEA: una tarjeta de papel marfil con flores de acuarela en champán y eucalipto, y un sobre de satén esmeralda como el vestido de Génesis.
+   PICTURE: la foto de Génesis con un ramo de acuarela que la desborda, y ramitos que acompañan cada sección.
+   COLOUR and TYPE: papel marfil, esmeralda profundo para el texto y los nombres, dorado champán y eucalipto; Allura para nombres, Cormorant para todo lo demás.
+   LAYOUT: una sola columna de 480px como la pantalla del teléfono; en computadora la tarjeta flota sobre papel más oscuro. */
+:root{color-scheme:light;--paper:#FBF8F0;--back:#0E3627;--ink:#173A2D;--soft:#5F786A;--mauve:#1B5640;--rose:#C9A45A;--lilac:#D9C38E;--sage:#7FA287;--line:rgba(27,86,64,.26)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--iv);font:19px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:clip;
- background:radial-gradient(90% 60% at 20% 10%,rgba(46,120,90,.55),transparent 60%),radial-gradient(80% 60% at 90% 70%,rgba(30,90,67,.6),transparent 60%),linear-gradient(160deg,#0E3627,#061A13)}
-.g{background:linear-gradient(180deg,var(--gl),var(--gold) 50%,var(--gd));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
-.card{max-width:460px;margin:0 auto;padding:34px 26px 44px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 "Cormorant Garamond",serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;border:1px solid var(--gold)}
-.btn.s{background:linear-gradient(180deg,var(--gl),var(--gold));color:#0B2B21}
-.btn.o{background:transparent;color:var(--gl)}
-:focus-visible{outline:2px solid var(--gl);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--back);color:var(--ink);font:20px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:clip}
+.card{max-width:480px;margin:0 auto;background:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");min-height:100vh;box-shadow:0 0 60px rgba(78,49,73,.12);overflow:hidden}
+.script{font:400 1em/1 "Allura","Brush Script MT",cursive;color:var(--mauve)}
+h2{font:400 54px/1 "Allura",cursive;color:var(--mauve);margin:0 0 10px}
+p{margin:0}
+section{position:relative;padding:56px 28px}
+.fl{display:block;pointer-events:none}
+.sprig{width:220px;height:124px;margin:0 auto 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--mauve);background:var(--mauve);color:#fff;font:500 17px/1 "Cormorant Garamond",serif;letter-spacing:.04em;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--mauve)}
+:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".8" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.35" result="ga"/>
+      <feComposite in="b" in2="ga" operator="in"/>
+    </filter>
+    <g id="flo"><g fill="currentColor"><ellipse cx="0" cy="-4.3" rx="3.5" ry="4.5"/><ellipse cx="0" cy="-4.3" rx="3.5" ry="4.5" transform="rotate(90)"/><ellipse cx="0" cy="-4.3" rx="3.5" ry="4.5" transform="rotate(180)"/><ellipse cx="0" cy="-4.3" rx="3.5" ry="4.5" transform="rotate(270)"/></g><circle r="1.2" fill="#fff" opacity=".75"/></g>
+    <g id="leaf"><path d="M0 0C10-13 34-13 48 0 34 10 10 10 0 0Z"/><path d="M2 0H44" stroke="#fff" stroke-opacity=".35" stroke-width="1" fill="none"/></g>
+  </defs>
+</svg>
 
 <style>
-.top{font-size:17px;letter-spacing:.12em;color:var(--soft)}
-.arch{position:relative;width:min(300px,78vw);margin:22px auto 0;padding:8px;border-radius:999px 999px 14px 14px;border:1px solid rgba(217,182,111,.7)}
-.arch::after{content:"";position:absolute;inset:-7px;border-radius:999px 999px 18px 18px;border:1px solid rgba(217,182,111,.28)}
-.arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;border-radius:999px 999px 8px 8px}
-.spark{position:absolute;width:26px;height:26px;color:var(--gl);filter:drop-shadow(0 0 6px rgba(243,223,168,.7));animation:tw 3.2s ease-in-out infinite}
-.spark.a{top:12%;right:-14px}.spark.b{bottom:20%;left:-12px;width:18px;height:18px;animation-delay:1.4s}
-@keyframes tw{50%{opacity:.35;transform:scale(.8)}}
-h1{font:400 88px/1 "Pinyon Script",cursive;margin:26px 0 0}
-.sd{font-size:22px;font-style:italic;margin-top:8px}
+#env{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 60% at 20% 10%,rgba(46,120,90,.55),transparent 60%),linear-gradient(160deg,#0E3627,#061A13);transition:opacity .9s,visibility .9s}
+#env.off{opacity:0;visibility:hidden}
+.envc{position:relative;width:min(100%,400px);padding:64px 28px 44px;background:var(--paper);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid rgba(201,164,90,.6);overflow:hidden}
+.envc .fl{position:absolute;width:210px;height:210px}
+.envc .a{top:-62px;right:-58px}.envc .b{bottom:-70px;left:-64px}
+.para{font-size:18px;color:var(--soft)}
+.quien{font:400 40px/1.1 "Allura",cursive;color:var(--mauve);margin:4px 0 2px}
+.seal{all:unset;cursor:pointer;display:grid;place-items:center;width:104px;height:104px;margin:22px auto 16px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#F6E4B0,#D2AE62 55%,#94702F);box-shadow:0 10px 26px -8px rgba(11,43,33,.6),inset 0 -5px 10px rgba(0,0,0,.18);font:400 66px/1 "Allura",cursive;color:#173A2D;animation:lat 2.6s ease-in-out infinite}
+@keyframes lat{50%{transform:scale(1.05)}}
+.envc small{font-size:16px;color:var(--soft)}
 </style>
+<div id="env">
+  <div class="envc">
+    <svg class="fl a" data-b="11,champ" viewBox="0 0 300 300"></svg>
+    <svg class="fl b" data-b="23,sage" viewBox="0 0 300 300"></svg>
+    <p class="para" id="cvPara">Tienes una invitación</p>
+    <p class="quien" id="cvQuien">Génesis</p>
+    <p class="para" id="cvPases"></p>
+    <button class="seal" id="abrir" aria-label="Abrir invitación">G</button>
+    <small>Toca el sello para abrir</small>
+  </div>
+</div>
+
+<style>
+#music{position:fixed;right:14px;top:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(252,244,242,.85);backdrop-filter:blur(6px);color:var(--mauve);display:none;place-items:center;cursor:pointer}
+#music svg{width:20px;height:20px}
+#music.off{opacity:.55}
+.hero{padding:0 0 40px}
+.ph{position:relative;margin:0 22px;padding-top:22px}
+.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%}
+.ph .fl{position:absolute;width:250px;height:250px}
+.ph .a{left:-92px;bottom:-96px}.ph .b{right:-62px;top:-44px;width:190px;height:190px}
+.nm{font-size:84px;margin-top:50px}
+.ap{font:400 46px/1 "Allura",cursive;color:var(--mauve);opacity:.85;margin-top:2px}
+.sub{margin-top:18px;font-style:italic;color:var(--soft)}
+</style>
+<button id="music" aria-label="Pausar música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><audio id="aud" loop></audio>
+
 <main class="card">
-  <p class="top">Reserva este día</p>
-  <div class="arch">
+<section class="hero">
+  <div class="ph">
     <img src="foto.jpg" alt="Génesis con vestido verde esmeralda">
-    <svg class="spark a" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.1 5.9 11.4 12 12-6.1.6-11.4 5.9-12 12-.6-6.1-5.9-11.4-12-12C6.1 11.4 11.4 6.1 12 0Z"/></svg>
-    <svg class="spark b" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.1 5.9 11.4 12 12-6.1.6-11.4 5.9-12 12-.6-6.1-5.9-11.4-12-12C6.1 11.4 11.4 6.1 12 0Z"/></svg>
+    <svg class="fl b" data-b="37,emer" viewBox="0 0 300 300"></svg>
+    <svg class="fl a" data-b="5,champ" viewBox="0 0 300 300"></svg>
   </div>
-  <h1 class="g">Génesis</h1>
-  <p class="sd">Guarda la fecha</p>
+  <h1 class="script nm">Génesis</h1>
+  <p class="ap">Miguitama</p>
+  <p class="sub">Te invito a celebrar conmigo</p>
+</section>
+
+<section>
+  <svg class="fl sprig" data-s="2" viewBox="0 0 300 168"></svg>
+  <p style="font-style:italic;font-size:23px">Hoy dejo atrás un capítulo y comienzo uno nuevo, lleno de ilusiones y sueños por cumplir. Será un día único y me encantaría compartirlo contigo.</p>
+  <p style="margin-top:22px;color:var(--soft);font-size:18px">Con la bendición de Dios y el amor de mis padres</p>
+</section>
 
 <style>
-.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:26px auto 0;max-width:340px}
-.date span{border-block:1px solid rgba(217,182,111,.55);padding:8px 0;font-size:19px;letter-spacing:.06em}
-.date b{font:500 92px/.9 "Cormorant Garamond",serif}
-.yr{font-size:22px;letter-spacing:.3em;margin-top:8px}
-.city{color:var(--soft);margin-top:10px}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:30px auto 0}
-.cd div{padding:12px 0 8px;border:1px solid rgba(217,182,111,.4);border-radius:50% 50% 14px 14px;background:rgba(11,43,33,.35)}
-.cd b{display:block;font:500 28px/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums;color:var(--gl)}
+.fecha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;max-width:330px;margin:6px auto 0}
+.fecha span{border-block:1px solid var(--line);padding:6px 0;font-size:19px;text-transform:capitalize}
+.fecha b{font:400 84px/1 "Allura",cursive;color:var(--mauve)}
+.cal{isolation:isolate;display:grid;grid-template-columns:repeat(7,1fr);max-width:300px;margin:22px auto 0;font-size:17px}
+.cal i{font-style:normal;font-size:14px;color:var(--soft);padding-bottom:4px}
+.cal u{text-decoration:none;display:grid;place-items:center;aspect-ratio:1}
+.cal .on{position:relative;color:#fff}
+.cal .on::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:50%;background:var(--rose);filter:url(#wc)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:330px;margin:14px auto 0}
+.cd div{padding:10px 0 8px;border:1px solid var(--line);border-radius:50% 50% 12px 12px}
+.cd b{display:block;font:500 30px/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums;color:var(--mauve)}
 .cd small{font-size:14px;color:var(--soft)}
-.msg{margin:30px auto 0;max-width:24em;font-style:italic;font-size:20px}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.soon{margin-top:30px;color:var(--soft);font-size:17px}
-.foot{margin-top:40px;font-size:13px;color:rgba(185,203,191,.6);letter-spacing:.08em}
 </style>
-  <div class="date" aria-label="Sábado 14 de agosto de 2027"><span>Sábado</span><b class="g">14</b><span>Agosto</span></div>
-  <p class="yr g">2027</p>
-  <p class="city">Gualaceo, Azuay</p>
-  <div class="cd" id="cd" aria-label="Tiempo que falta"></div>
-  <p class="msg">Reserva este día en tu calendario. Quiero celebrarlo contigo y muy pronto te enviaré la invitación con todos los detalles.</p>
-  <div class="acts">
-    <a class="btn s" id="gcal" target="_blank" rel="noopener">Agregar a Google Calendar</a>
-    <a class="btn o" id="ics" download="genesis-14-agosto-2027.ics">Agregar al calendario del iPhone</a>
-  </div>
+<section>
+  <h2>Reserva la fecha</h2>
+  <div class="fecha"><span id="dsem"></span><b id="dnum"></b><span id="dmes"></span></div>
+  <div class="cal" id="cal"></div>
+  <p style="margin-top:30px;color:var(--soft)">Faltan</p>
+  <div class="cd" id="cd"></div>
+</section>
+
 <style>
-.rs{margin:40px auto 0;max-width:340px;padding:26px 20px;border:1px solid rgba(217,182,111,.45);border-radius:20px;background:rgba(6,26,19,.35)}
-.rs h2{font:400 46px/1 "Pinyon Script",cursive;margin:0 0 6px}
-.rs .lim{color:var(--soft);font-size:18px;margin-bottom:16px}
-.rs .res{font-size:20px;margin-bottom:14px}
-.rs label{display:block;text-align:left;font-size:16px;color:var(--soft);margin:10px 0 4px}
-.rs input,.rs select{width:100%;font:18px "Cormorant Garamond",serif;padding:11px 14px;border-radius:12px;border:1px solid rgba(217,182,111,.5);background:rgba(245,238,223,.06);color:var(--iv)}
-.rs select option{color:#111}
-.rs .btn{width:100%;margin-top:16px}
-.rs .no{display:inline-block;margin-top:14px;color:var(--soft);font-size:18px}
-.rs .tel{margin-top:14px;font-size:15px;color:var(--soft)}
+.tint{background:linear-gradient(180deg,transparent,rgba(127,162,135,.14) 18%,rgba(201,164,90,.12) 82%,transparent)}
+.lug{font-size:26px;font-weight:500}
+.dir{color:var(--soft);font-size:18px}
+.hora{margin:12px 0 20px;font-size:21px}
+.bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
-  <section class="rs" aria-labelledby="rsT">
-    <h2 class="g" id="rsT">Confirma tu asistencia</h2>
-    <p class="lim">Por favor confírmanos hasta el 10 de agosto de 2027.</p>
-    <p class="res" id="res" hidden></p>
+<section class="tint">
+  <svg class="fl sprig" data-s="6" viewBox="0 0 300 168"></svg>
+  <h2>Celebración</h2>
+  <p class="lug" id="lugar"></p>
+  <p class="dir" id="dir"></p>
+  <p class="hora" id="hora"></p>
+  <div class="bts"><a class="btn" id="mapa" target="_blank" rel="noopener">Ver en Google Maps</a><a class="btn o" id="waze" target="_blank" rel="noopener">Abrir en Waze</a></div>
+</section>
+
+<style>
+.duo{display:grid;gap:34px}
+.duo svg.ic{width:52px;height:52px;color:var(--mauve);margin-bottom:4px}
+.duo h3{font:400 44px/1 "Allura",cursive;color:var(--mauve);margin:0 0 6px}
+.duo .hint{color:var(--soft);font-size:18px;margin-top:4px}
+.cta{margin-top:12px;padding:16px;border:1px dashed var(--line);border-radius:14px;font-size:18px}
+</style>
+<section>
+  <div class="duo">
+    <div>
+      <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M18 5h12l2 9-4 4 8 25H12l8-25-4-4 2-9Z"/><path d="M20 18h8"/></svg>
+      <h3>Código de vestimenta</h3><p>Formal</p><p class="hint">El verde esmeralda se reserva para Génesis.</p>
+    </div>
+    <div>
+      <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="7" y="14" width="34" height="24" rx="2"/><path d="m7 16 17 13 17-13"/></svg>
+      <h3>Obsequio</h3><p>Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá lluvia de sobres.</p>
+      <button class="btn o" id="cuentaBtn" style="margin-top:14px" aria-expanded="false" aria-controls="cuenta">Ver cuenta</button>
+      <div id="cuenta" hidden><div class="cta" id="cuentaTxt"></div><button class="btn" id="copiar" style="margin-top:10px">Copiar número de cuenta</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rsvp{padding-bottom:30px}
+.res{font-size:22px;margin:4px 0 18px}
+.res b{font:400 46px/1 "Allura",cursive;color:var(--mauve);display:block}
+.frm{display:grid;gap:10px;max-width:340px;margin:0 auto;text-align:left}
+.frm label{font-size:17px;color:var(--soft)}
+.frm input,.frm select{width:100%;font:16px "Cormorant Garamond",serif;font-size:18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);color:var(--ink)}
+.frm .btn{margin-top:8px}
+.no{display:inline-block;margin-top:16px;color:var(--soft);font-size:18px}
+.lim{color:var(--soft);font-size:18px;margin-bottom:20px}
+.fin{padding:20px 28px 0}
+.fin .fl{width:100%;height:260px;margin-top:-10px}
+</style>
+<section class="tint rsvp">
+  <h2>Confirma tu asistencia</h2>
+  <p class="lim" id="limite"></p>
+  <div class="res" id="res" hidden></div>
+  <div class="frm">
     <label for="nombre">Tu nombre</label>
     <input id="nombre" autocomplete="name" placeholder="Nombre y apellido">
     <label for="pases">Asistiremos</label>
     <select id="pases"></select>
-    <a class="btn s" id="wa" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
-    <a class="no" id="wano" target="_blank" rel="noopener">No podré asistir</a>
-    <p class="tel">Confirmaciones al WhatsApp +593 95 887 4838</p>
-  </section>
-  <p class="soon">La invitación formal llegará pronto.</p>
-  <p class="foot">AUREA, invitaciones digitales</p>
+    <a class="btn" id="wa" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </div>
+  <a class="no" id="wano" target="_blank" rel="noopener">No podré asistir</a>
+</section>
+<section class="fin">
+  <p class="script" style="font-size:64px">Te espero</p>
+  <p class="script" style="font-size:40px;margin-top:8px;opacity:.85">Génesis</p>
+  <svg class="fl" data-b="17,mix" viewBox="0 0 300 300"></svg>
+</section>
 </main>
 
 <script>
 {
-const WA='593958874838',LIMITE='10 de agosto de 2027',MAXPASES=6;
-const EV={titulo:'Celebración de Génesis',inicio:[2027,8,14],lugar:'Gualaceo, Azuay, Ecuador',detalle:'Guarda la fecha. La invitación con todos los detalles llegará pronto.'};
-const [Y,M,D]=EV.inicio,fecha=new Date(Y,M-1,D,0,0);
+/* ===== Datos del evento: edita solo esta parte ===== */
+const EVENTO={
+  fecha:[2027,8,14,19,0],           // año, mes, día, hora, minutos
+  fin:'02:00',
+  lugar:'Quinta Peláez',
+  direccion:'Gualaceo, Azuay',
+  mapa:'https://www.google.com/maps/search/?api=1&query=Quinta%20Pel%C3%A1ez%20Gualaceo',
+  waze:'https://waze.com/ul?q=Quinta%20Pel%C3%A1ez%20Gualaceo',
+  whatsapp:'593958874838',          // número que recibe las confirmaciones
+  cuenta:'',                        // déjalo vacío si no habrá datos de transferencia
+  confirmarHasta:[2027,8,10],
+  pasesSinNombre:4,                 // máximo de pases si alguien abre el enlace general
+  musica:''                         // ejemplo: 'cancion.mp3' en la misma carpeta
+};
+/* =================================================== */
 const $=id=>document.getElementById(id);
-const q=new URLSearchParams(location.search),para=(q.get('para')||'').trim().slice(0,80),pases=Math.min(20,Math.max(0,parseInt(q.get('pases'),10)||0));
-if(para)$('nombre').value=para;
-if(pases){const r=$('res');r.hidden=false;r.textContent=(para?para+': ':'')+(pases===1?'1 pase reservado':pases+' pases reservados')}
-$('pases').innerHTML=Array.from({length:pases||MAXPASES},(_,i)=>`<option value="${i+1}">${i?(i+1)+' personas':'1 persona'}</option>`).reverse().join('');$('pases').value=String(pases||1);
-const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const upd=()=>{const n=$('nombre').value.trim()||'(escribe tu nombre)',k=$('pases').value,de=pases?` de los ${pases} pases reservados`:'';
-  $('wa').href=wa(`Hola, soy ${n}. Confirmo mi asistencia a la celebración de Génesis el 14 de agosto de 2027: asistiremos ${k} ${k==='1'?'persona':'personas'}${de}.`);
-  $('wano').href=wa(`Hola, soy ${n}. Lamentablemente no podré asistir a la celebración de Génesis el 14 de agosto de 2027.`)};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const [Y,M,D,h,mi]=EVENTO.fecha,fecha=new Date(Y,M-1,D,h,mi),lim=new Date(EVENTO.confirmarHasta[0],EVENTO.confirmarHasta[1]-1,EVENTO.confirmarHasta[2]);
+
+/* Invitado personalizado: ?para=Familia%20Pérez&pases=3 */
+const q=new URLSearchParams(location.search);
+const para=(q.get('para')||'').trim().slice(0,80);
+const pases=Math.min(20,Math.max(1,parseInt(q.get('pases'),10)||0))||0;
+if(para){$('cvPara').textContent='Para';$('cvQuien').textContent=para;$('nombre').value=para}
+if(pases){$('cvPases').textContent=pases===1?'Hemos reservado 1 pase para ti':`Hemos reservado ${pases} pases para ti`;
+  const r=$('res');r.hidden=false;r.innerHTML='';const b=document.createElement('b');b.textContent=para||'Para ti';r.append(b,document.createTextNode(pases===1?'1 pase reservado':`${pases} pases reservados`))}
+const max=pases||EVENTO.pasesSinNombre;
+$('pases').innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1===1?'1 persona':(i+1)+' personas'}</option>`).reverse().join('');
+
+/* Fecha, calendario y cuenta regresiva */
+$('dsem').textContent=DIA[fecha.getDay()];$('dnum').textContent=fecha.getDate();$('dmes').textContent=MES[fecha.getMonth()];
+let c=['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('');
+const ini=(new Date(Y,M-1,1).getDay()+6)%7,dim=new Date(Y,M,0).getDate();
+c+='<u></u>'.repeat(ini);for(let k=1;k<=dim;k++)c+=`<u${k===D?' class="on"':''}>${k}</u>`;
+$('cal').innerHTML=c;
+const cd=$('cd');cd.innerHTML=['días','horas','min','seg'].map(t=>`<div><b>00</b><small>${t}</small></div>`).join('');
+const nums=cd.querySelectorAll('b');
+const tick=()=>{const s=Math.max(0,Math.floor((fecha-new Date())/1000));[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((n,i)=>nums[i].textContent=String(n).padStart(2,'0'))};
+tick();setInterval(tick,1000);
+
+/* Lugar */
+const hh=fecha.getHours(),hm=String(fecha.getMinutes()).padStart(2,'0');
+$('lugar').textContent=EVENTO.lugar;$('dir').textContent=EVENTO.direccion;
+$('hora').textContent=`Desde las ${(hh%12)||12}:${hm} ${hh<12?'a. m.':'p. m.'} hasta las ${EVENTO.fin}`;
+$('mapa').href=EVENTO.mapa;$('waze').href=EVENTO.waze;
+$('limite').textContent=`Por favor confírmanos hasta el ${lim.getDate()} de ${MES[lim.getMonth()]}.`;
+
+/* Obsequio */
+$('cuentaTxt').textContent=EVENTO.cuenta;if(!EVENTO.cuenta)$('cuentaBtn').style.display='none';
+$('cuentaBtn').onclick=e=>{const o=$('cuenta').hidden;$('cuenta').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)};
+$('copiar').onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText(EVENTO.cuenta).then(()=>b.textContent='Número copiado',()=>b.textContent='Mantén presionado el texto para copiarlo')}catch(_){b.textContent='Mantén presionado el texto para copiarlo'}};
+
+/* Confirmación por WhatsApp */
+const wa=t=>'https://wa.me/'+EVENTO.whatsapp+'?text='+encodeURIComponent(t);
+const upd=()=>{const n=$('nombre').value.trim()||'(escribe tu nombre)',k=$('pases').value;
+  const de=pases?` de los ${pases} pases reservados`:'';
+  $('wa').href=wa(`Hola, soy ${n}. Confirmo mi asistencia a la celebración de Génesis el 14 de agosto: asistiremos ${k} ${k==='1'?'persona':'personas'}${de}. ¡Gracias por la invitación!`);
+  $('wano').href=wa(`Hola, soy ${n}. Lamentablemente no podré asistir a la celebración de Génesis el 14 de agosto. Le deseo una noche hermosa.`)};
 $('nombre').addEventListener('input',upd);$('pases').addEventListener('change',upd);upd();
 $('wa').addEventListener('click',e=>{if(!$('nombre').value.trim()){e.preventDefault();$('nombre').focus();$('nombre').placeholder='Escribe tu nombre para confirmar'}});
-const cd=document.getElementById('cd');
-cd.innerHTML=['días','horas','min','seg'].map(t=>`<div><b>00</b><small>${t}</small></div>`).join('');
-const b=cd.querySelectorAll('b');
-const tick=()=>{const s=Math.max(0,Math.floor((fecha-new Date())/1000));[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((n,i)=>b[i].textContent=String(n).padStart(2,'0'))};
-tick();setInterval(tick,1000);
-const p=n=>String(n).padStart(2,'0'),d1=`${Y}${p(M)}${p(D)}`,nx=new Date(Y,M-1,D+1),d2=`${nx.getFullYear()}${p(nx.getMonth()+1)}${p(nx.getDate())}`;
-document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EV.titulo)+'&dates='+d1+'/'+d2+'&details='+encodeURIComponent(EV.detalle+' '+location.href)+'&location='+encodeURIComponent(EV.lugar);
-const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AUREA//Save the date//ES','BEGIN:VEVENT','UID:genesis-20270814@aurea','DTSTAMP:20261203T000000Z','DTSTART;VALUE=DATE:'+d1,'DTEND;VALUE=DATE:'+d2,'SUMMARY:'+EV.titulo,'LOCATION:'+EV.lugar.replace(/,/g,'\\,'),'DESCRIPTION:'+EV.detalle.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
-document.getElementById('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+
+/* Música */
+const a=$('aud'),mb=$('music');
+if(EVENTO.musica){a.src=EVENTO.musica;mb.style.display='grid';
+  mb.onclick=()=>{if(a.paused){a.play().catch(()=>{});mb.classList.remove('off');mb.setAttribute('aria-label','Pausar música')}else{a.pause();mb.classList.add('off');mb.setAttribute('aria-label','Reproducir música')}}}
+$('abrir').onclick=()=>{$('env').classList.add('off');scrollTo(0,0);if(EVENTO.musica)a.play().catch(()=>mb.classList.add('off'))};
+
+/* Flores de acuarela pintadas con SVG */
+const PAL={
+  champ:['#E8D6A8','#D9BC7A','#F1E5C4','#C9A45A','#F6EEDA'],
+  sage:['#C9D9C1','#A9C3A3','#E1EADB','#8DAE91','#F3F0E4'],
+  emer:['#2E6B52','#4A8668','#6FA184','#1F5A43','#E8D6A8'],
+  mix:['#E8D6A8','#F6EEDA','#C9A45A','#A9C3A3','#4A8668','#F1E5C4']};
+const LEAF=['#6E8F7A','#58806A','#8FAE98','#3F6B55'];
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,s=(s+Math.imul(s^s>>>7,61|s))^s,((s^s>>>14)>>>0)/4294967296));
+function cluster(R,cx,cy,r,pal,n){let o='';for(let i=0;i<n;i++){const t=R()*6.283,d=Math.sqrt(R())*r,x=cx+Math.cos(t)*d,y=cy+Math.sin(t)*d*.9,s=.8+R()*.7;
+  o+=`<use href="#flo" color="${pal[Math.floor(R()*pal.length)]}" opacity="${(.55+R()*.4).toFixed(2)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.floor(R()*90)}) scale(${s.toFixed(2)})"/>`}return o}
+function leaves(R,cx,cy,n,spread){let o='';for(let i=0;i<n;i++){const a=R()*spread-spread/2-90+(i%2?40:-40),s=.9+R()*.9;
+  o+=`<use href="#leaf" fill="${LEAF[Math.floor(R()*4)]}" opacity=".8" transform="translate(${cx} ${cy}) rotate(${a.toFixed(0)}) scale(${s.toFixed(2)})"/>`}return o}
+function wash(R,cx,cy,r,col){return `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.8}" fill="${col}" opacity=".22" transform="rotate(${Math.floor(R()*60)} ${cx} ${cy})"/>`}
+for(const svg of document.querySelectorAll('svg[data-b]')){
+  const [seed,pk]=svg.dataset.b.split(','),R=rnd(+seed),P=PAL[pk];let g='';
+  g+=leaves(R,150,150,9,360);
+  const cs=[[150,150,58],[96,118,40],[204,178,42],[178,96,30],[110,200,32]];
+  for(const [x,y,r] of cs){g+=wash(R,x,y,r*1.05,P[0])+cluster(R,x,y,r,P,Math.round(r*1.3))}
+  svg.innerHTML=`<g filter="url(#wc)">${g}</g>`}
+for(const svg of document.querySelectorAll('svg[data-s]')){
+  const R=rnd(+svg.dataset.s);let g='';
+  for(let i=0;i<6;i++){const x=40+i*44,up=i%2?-1:1;g+=`<use href="#leaf" fill="${LEAF[i%4]}" opacity=".75" transform="translate(150 84) rotate(${i<3?180+up*18+i*8:-up*18-(i-3)*8}) translate(${10+i%3*22} 0) scale(.8)"/>`}
+  g+=wash(R,150,84,30,PAL.champ[0])+cluster(R,150,84,26,PAL.mix,34);
+  svg.innerHTML=`<g filter="url(#wc)">${g}</g>`}
 }
 </script>
 </body>
