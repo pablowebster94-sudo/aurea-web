@@ -10,7 +10,7 @@
 <meta property="og:title" content="AUREA | Invitaciones digitales">
 <meta property="og:image" content="https://aurea-web-xi.vercel.app/img/aurea-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&family=Allura&family=Parisienne&family=Great+Vibes&family=Alex+Brush&family=Playfair+Display:ital@1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tender, formal, unhurried; a design atelier, not a card shop.
    IDEA: the page behaves like a sealed envelope on a stationer's table: you open the invitation yourself.
@@ -51,7 +51,7 @@ a{color:inherit}
   <a class="logo" href="#inicio" aria-label="AUREA, inicio">
     <img src="img/icono.png" alt="" width="38" height="38">AUREA</a>
   <nav class="links" aria-label="Secciones">
-    <a href="#demo">Invitaciones demo</a><a href="#ejemplo">Ejemplo real</a><a href="#como">Cómo funciona</a><a href="#personaliza">Personalización</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a>
+    <a href="#demo">Invitaciones demo</a><a href="#ejemplo">Ejemplos</a><a href="#colecciones">Colecciones</a><a href="#como">Cómo funciona</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a>
   </nav>
   <a class="btn solid wa" href="https://wa.me/593000000000?text=Hola%20AUREA%2C%20quiero%20cotizar%20una%20invitaci%C3%B3n">Cotizar por WhatsApp</a>
 </div></header>
@@ -222,6 +222,54 @@ a{color:inherit}
       <a class="btn ghost" href="invitaciones/paola-xv/panel.html" target="_blank" rel="noopener">Probar el panel</a>
     </div>
   </div>
+</div></section>
+
+<style>
+.cols .wrap>p.sub{color:var(--soft);margin:14px 0 0;max-width:36em}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;margin-top:44px}
+.col{display:block;text-decoration:none;color:inherit}
+.pv{display:grid;place-items:center;aspect-ratio:4/5;background:var(--cb);border-radius:6px;padding:12%;transition:transform .3s}
+.col:hover .pv{transform:translateY(-4px)}
+.ar{display:grid;place-items:center;align-content:center;gap:6px;width:100%;height:100%;background:#FBF8F2;border-radius:999px 999px 6px 6px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);padding:10%;text-align:center}
+.ar small{font-size:13px;color:#7a6f6a}
+.ar::after{content:"";width:14px;height:14px;margin-top:10px;background:var(--ca);opacity:.7;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ar::before{content:"";width:40%;height:1px;background:var(--ca);opacity:.35;order:2}
+.ar b{font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.05;color:var(--ca)}
+.tx{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tx b{font:400 21px/1.2 "Bodoni Moda",serif}
+.tx span{color:var(--soft);font-size:14px}
+@media(max-width:860px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band cols" id="colecciones"><div class="wrap">
+  <h2>Una colección para cada celebración</h2>
+  <p class="sub">Abre cualquiera de estas invitaciones de muestra como si fueras un invitado. Cada una cambia de colores, flores, tipografía e ilustración según el evento.</p>
+  <div class="grid6">
+    <a class="col" href="invitaciones/demo-boda/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener" style="--cb:#E3E8DF;--ca:#4E6650">
+      <span class="pv"><span class="ar"><small>Boda</small><b style="font-family:'Allura',cursive">Daniela &amp; Andrés</b></span></span>
+      <span class="tx"><b>Boda</b><span>Verde salvia y marfil</span></span>
+    </a>
+    <a class="col" href="invitaciones/demo-navidad/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener" style="--cb:#14301F;--ca:#9E1B2C">
+      <span class="pv"><span class="ar"><small>Cena navideña</small><b style="font-family:'Pinyon Script',cursive">Familia Andrade</b></span></span>
+      <span class="tx"><b>Cena navideña</b><span>Rojo, pino y dorado</span></span>
+    </a>
+    <a class="col" href="invitaciones/demo-baby-shower/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener" style="--cb:#F1DFDA;--ca:#B0687A">
+      <span class="pv"><span class="ar"><small>Baby shower</small><b style="font-family:'Parisienne',cursive">Emilia</b></span></span>
+      <span class="tx"><b>Baby shower</b><span>Rosa empolvado</span></span>
+    </a>
+    <a class="col" href="invitaciones/demo-bautizo/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener" style="--cb:#DCE7EE;--ca:#4F7393">
+      <span class="pv"><span class="ar"><small>Bautizo</small><b style="font-family:'Great Vibes',cursive">Mateo</b></span></span>
+      <span class="tx"><b>Bautizo</b><span>Azul cielo y marfil</span></span>
+    </a>
+    <a class="col" href="invitaciones/demo-comunion/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener" style="--cb:#E9E2EE;--ca:#7E6A9C">
+      <span class="pv"><span class="ar"><small>Primera comunión</small><b style="font-family:'Alex Brush',cursive">Valentina</b></span></span>
+      <span class="tx"><b>Primera comunión</b><span>Lila y dorado</span></span>
+    </a>
+    <a class="col" href="invitaciones/demo-grados/index.html?para=Tu%20familia&amp;pases=2" target="_blank" rel="noopener" style="--cb:#0F1B33;--ca:#1C2D52">
+      <span class="pv"><span class="ar"><small>Graduación</small><b style="font-family:'Playfair Display',cursive;font-style:italic">Sebastián Ortiz</b></span></span>
+      <span class="tx"><b>Graduación</b><span>Azul marino y dorado</span></span>
+    </a>
+  </div>
+  <p class="note" style="margin-top:22px">Nombres, fechas y lugares de ejemplo.</p>
 </div></section>
 
 <style>
